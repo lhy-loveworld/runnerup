@@ -18,8 +18,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Keep RunnerUp on API 24. Health Connect requires 26 and is used only on 28+. -->
-    <uses-sdk tools:overrideLibrary="androidx.health.connect.client" />
+    <!-- Keep RunnerUp on API 24. Health Connect requires 26 and is used only on 28+.
+         With uses-sdk present, lint needs the Gradle target here to select the correct plural rules. -->
+    <uses-sdk
+        android:targetSdkVersion="37"
+        tools:ignore="GradleOverrides"
+        tools:overrideLibrary="androidx.health.connect.client" />
 
     <uses-feature
         android:glEsVersion="0x00020000"
