@@ -23,6 +23,9 @@
         <ignore path="res/values-zh/cues.xml" />
     </issue>
     <issue id="UnusedQuantity">
+        <!-- With the Health Connect uses-sdk override, AGP 9.5 lint checks plurals against
+             minSdk 24. Keep the "many" forms used by targetSdk 37 in these languages. -->
+        <ignore regexp="For language &quot;(es|fr|it|pt)&quot; .*quantities are not relevant: `?many`?$" />
         <ignore path="res/values-lt/cues.xml" />
         <ignore path="res/values-zh/cues.xml" />
     </issue>

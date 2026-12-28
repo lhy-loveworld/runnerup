@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:tools="http://schemas.android.com/tools">
-    <!-- Keep RunnerUp on API 24. Health Connect requires 26 and is used only on 28+. -->
-    <uses-sdk tools:overrideLibrary="androidx.health.connect.client" />
-</manifest>
