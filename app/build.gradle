@@ -44,6 +44,7 @@ android {
             assets.srcDirs = ['assets']
         }
         test.setRoot('test')
+        test.kotlin.srcDirs = ['test/kotlin']
     }
 
     flavorDimensions = [ "all" ]
@@ -166,6 +167,8 @@ dependencies {
     implementation libs.constraintlayout
     implementation libs.core.location.altitude
     implementation libs.core
+    implementation libs.health.connect
+    implementation libs.kotlinx.coroutines.android
 
     latestImplementation libs.material
     if (rootProject.ext.enableWear) {

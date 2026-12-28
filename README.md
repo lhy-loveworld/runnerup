@@ -19,6 +19,22 @@ Track your sport activities with RunnerUp using the GPS in your Android phone.
 * Phone internal sensors like step sensor and barometer.
 * WearOS app
 
+## Health Connect
+
+On Android 9 or later, open **Settings → Accounts → Health Connect**. Install or
+update Health Connect first if prompted. Allow RunnerUp to write exercise.
+Distance and heart rate are optional and can be changed in Health Connect settings.
+
+Leave **Automatic upload** enabled to export each recorded workout when you save
+it, even offline. Use **Upload** on the account screen to select previous workouts
+or manual entries. Tracks without elapsed times are skipped because RunnerUp cannot
+distinguish these older recordings from imports.
+
+This is a one-way export. RunnerUp does not read Health Connect records or export
+routes or notes. After editing a workout, long-press its upload checkbox to clear
+the upload flag and export again. Repeated exports use the same record IDs.
+Disconnecting or deleting a local workout leaves exported data in Health Connect.
+
 ## Release
 
 * [Play Store](https://play.google.com/store/apps/details?id=org.runnerup) Join [beta group](https://play.google.com/apps/testing/org.runnerup) for early access.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="health_connect_supported">false</bool>
+    <string name="health_connect_privacy_title">RunnerUp privacy policy</string>
+    <string name="health_connect_privacy">RunnerUp records location, steps and connected sensor readings during a workout, including while the app is in the background. Workouts stay on your device unless you choose to export them. External services and map providers have their own privacy policies.\n\nIf you connect Health Connect, RunnerUp writes exercise type, start and end times, and pauses so you can see your workouts in other apps you authorize. Distance and heart rate are optional. RunnerUp only writes the types you allow. It never reads your Health Connect records or sends GPS routes or notes to Health Connect.\n\nTurn off automatic upload or disconnect under Accounts to stop future exports. To change permissions or delete exported records, use Health Connect. Deleting a workout in RunnerUp leaves the exported copy in Health Connect.</string>
+    <string name="health_connect_unavailable">Health Connect is unavailable on this device.</string>
+    <string name="health_connect_update">Install or update Health Connect, then try again.</string>
+    <string name="health_connect_permission">Allow RunnerUp to write exercise in Health Connect. Distance and heart rate are optional.</string>
+    <string name="health_connect_settings">Health Connect settings</string>
+    <string name="health_connect_failed">Could not export to Health Connect. Your workout is saved in RunnerUp. Retry from the workout details.</string>
+    <string name="health_connect_unsupported">Health Connect skipped this workout. Unfinished workouts and older tracks that cannot be distinguished from imports are excluded.</string>
+</resources>

@@ -45,6 +45,7 @@ public interface Synchronizer {
     OAUTH2,
     USER_PASS,
     FILEPERMISSION,
+    HEALTH_CONNECT,
     USER_PASS_URL
   }
 

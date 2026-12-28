@@ -27,6 +27,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -43,6 +44,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -58,6 +60,7 @@ import androidx.loader.content.Loader;
 import org.runnerup.R;
 import org.runnerup.common.util.Constants;
 import org.runnerup.db.DBHelper;
+import org.runnerup.export.HealthConnectSynchronizer;
 import org.runnerup.export.SyncManager;
 import org.runnerup.export.Synchronizer;
 import org.runnerup.export.Synchronizer.Status;
@@ -308,17 +311,19 @@ public class AccountListActivity extends AppCompatActivity
       new AdapterView.OnItemClickListener() {
         @Override
         public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-          // Check network connection #1082
-          if (!isNetworkAvailable(AccountListActivity.this)) {
+          final Synchronizer synchronizer = (Synchronizer) view.getTag();
+          if (synchronizer == null) {
+            return;
+          }
+          boolean local =
+              Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                  && synchronizer instanceof HealthConnectSynchronizer;
+          if (!local && !isNetworkAvailable(AccountListActivity.this)) {
             Toast.makeText(
                     AccountListActivity.this,
                     org.runnerup.common.R.string.check_internet_connection,
                     Toast.LENGTH_LONG)
                 .show();
-            return;
-          }
-          final Synchronizer synchronizer = ((Synchronizer) view.getTag());
-          if (synchronizer == null) {
             return;
           }
           if (synchronizer.isConfigured()) {
@@ -367,6 +372,18 @@ public class AccountListActivity extends AppCompatActivity
       (synchronizerName, status) -> {
         if (status == Status.OK) {
           startActivity(synchronizerName, false);
+        } else if (status == Status.CANCEL
+            && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+            && mSyncManager.getSynchronizerByName(synchronizerName)
+                instanceof HealthConnectSynchronizer healthConnect) {
+          // Android can stop showing the permission prompt after repeated denials.
+          new AlertDialog.Builder(this)
+              .setMessage(R.string.health_connect_permission)
+              .setPositiveButton(
+                  R.string.health_connect_settings,
+                  (dialog, which) -> healthConnect.openSettings(this))
+              .setNegativeButton(android.R.string.cancel, null)
+              .show();
         }
       };
 

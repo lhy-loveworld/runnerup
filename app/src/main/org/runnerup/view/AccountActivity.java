@@ -24,6 +24,7 @@ import android.content.res.Resources;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
@@ -55,6 +56,7 @@ import org.runnerup.R;
 import org.runnerup.common.util.Constants;
 import org.runnerup.db.DBHelper;
 import org.runnerup.export.FileSynchronizer;
+import org.runnerup.export.HealthConnectSynchronizer;
 import org.runnerup.export.RunnerUpLiveSynchronizer;
 import org.runnerup.export.SyncManager;
 import org.runnerup.export.Synchronizer;
@@ -216,6 +218,15 @@ public class AccountActivity extends AppCompatActivity implements Constants {
       } else {
         Button btn = findViewById(R.id.account_upload_button);
         btn.setVisibility(View.GONE);
+      }
+
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+          && synchronizer instanceof HealthConnectSynchronizer healthConnect) {
+        Button settings = new Button(this);
+        settings.setText(R.string.health_connect_settings);
+        settings.setOnClickListener(v -> healthConnect.openSettings(this));
+        TableLayout table = findViewById(R.id.account_table);
+        table.addView(settings);
       }
 
       if (synchronizer.checkSupport(Synchronizer.Feature.FILE_FORMAT)) {

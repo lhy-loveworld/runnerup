@@ -256,6 +256,10 @@ public class SyncManager {
       synchronizer = new StravaSynchronizer(this, simplifier);
     } else if (synchronizerName.contentEquals(FileSynchronizer.NAME)) {
       synchronizer = new FileSynchronizer(mContext, simplifier);
+    } else if (synchronizerName.contentEquals(HealthConnectSynchronizer.NAME)) {
+      // A backup may have been restored on an older device.
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null;
+      synchronizer = new HealthConnectSynchronizer(mContext);
     } else if (synchronizerName.contentEquals(RunalyzeSynchronizer.NAME)) {
       synchronizer = new RunalyzeSynchronizer(simplifier);
     } else if (synchronizerName.contentEquals(DropboxSynchronizer.NAME)) {
@@ -358,6 +362,7 @@ public class SyncManager {
     authSynchronizer = l;
     authCallback = callback;
     switch (authMethod) {
+      case HEALTH_CONNECT:
       case OAUTH2:
         if (authLauncher != null) {
           authLauncher.launch(l.getAuthIntent(mActivity));

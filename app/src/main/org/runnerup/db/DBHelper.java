@@ -24,6 +24,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -41,6 +42,7 @@ import org.runnerup.db.entities.DBEntity;
 import org.runnerup.export.DropboxSynchronizer;
 import org.runnerup.export.EndurainSynchronizer;
 import org.runnerup.export.FileSynchronizer;
+import org.runnerup.export.HealthConnectSynchronizer;
 import org.runnerup.export.RunKeeperSynchronizer;
 import org.runnerup.export.RunalyzeSynchronizer;
 import org.runnerup.export.RunnerUpLiveSynchronizer;
@@ -537,6 +539,9 @@ public class DBHelper extends SQLiteOpenHelper implements Constants {
     insertAccount(arg0, EndurainSynchronizer.NAME, 1);
     insertAccount(arg0, RunnerUpLiveSynchronizer.NAME, 0);
     insertAccount(arg0, FileSynchronizer.NAME, 1);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      insertAccount(arg0, HealthConnectSynchronizer.NAME, 1);
+    }
     //noinspection ConstantValue
     insertAccount(arg0, RunalyzeSynchronizer.NAME, RunalyzeSynchronizer.ENABLED ? 1 : 0);
     //noinspection ConstantValue
